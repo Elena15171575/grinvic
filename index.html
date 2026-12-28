@@ -447,6 +447,47 @@
     text-shadow: 0 0 12px rgba(139, 184, 54, 0.7) !important;
   }
 </style>
+<style>
+  .hero-portrait-wrap {
+    flex: 0 0 320px !important;
+    width: 320px !important;
+    height: 320px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important; /* Обрезает внешний белый ободок картинки */
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    /* Мягкое магическое свечение позади медальона */
+    box-shadow:
+      0 0 35px rgba(139, 184, 54, 0.55),
+      0 0 75px rgba(26, 82, 53, 0.35) !important;
+  }
+
+  .hero-portrait {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    /* Лёгкий зум 1.13 скрывает белый край самой картинки и выравнивает круг */
+    transform: scale(1.13) !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: transform 0.4s ease !important;
+  }
+
+  .hero-portrait-wrap:hover .hero-portrait {
+    transform: scale(1.16) !important;
+  }
+
+  @media (max-width: 820px) {
+    .hero-portrait-wrap {
+      width: 250px !important;
+      height: 250px !important;
+      flex: 0 0 250px !important;
+    }
+  }
+</style>
 
 </head>
 <body>
