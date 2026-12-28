@@ -488,6 +488,25 @@
     }
   }
 </style>
+<style>
+  /* Запрещаем разрыв слов по одной букве во всех карточках */
+  .scroll-inner,
+  .scroll-inner h3,
+  .scroll-inner p {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+  }
+
+  /* Делаем заголовок в 4 узких карточках «Путь Мастера» аккуратным, чтобы «Испытание» влезало целиком */
+  .step-card .scroll-inner {
+    padding: 20px 14px !important;
+  }
+
+  .step-card .scroll-inner h3 {
+    font-size: 22px !important;
+  }
+</style>
 
 </head>
 <body>
