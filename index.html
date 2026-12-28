@@ -18,9 +18,52 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Бесплатные шрифты в стиле старинных книг и свитков -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+   <style>
+    @import url('https://googleapis.com');
+
+    /* Увеличиваем размеры шрифтов по всему сайту */
+    body {
+      font-family: 'Lora', Georgia, serif !important;
+      font-size: 17px !important;
+    }
+
+    nav a {
+      font-size: 17.5px !important;
+    }
+
+    .hero-content h1 {
+      font-size: 48px !important;
+    }
+
+    .hero-lead {
+      font-size: 19px !important;
+    }
+
+    .hero-quote {
+      font-size: 18px !important;
+    }
+
+    .section-title {
+      font-size: 34px !important;
+    }
+
+    .section-subtitle {
+      font-size: 17.5px !important;
+    }
+
+    .scroll-inner h3 {
+      font-size: 24px !important;
+    }
+
+    .scroll-inner p,
+    .guild-list li {
+      font-size: 16.5px !important;
+    }
+
+    .herb-tag {
+      font-size: 14.5px !important;
+    }
+  </style>
 
   <style>
     :root {
@@ -394,37 +437,75 @@
       </section>
 
       <!-- Путь Мастера -->
+           <!-- Исправление симметрии и высоты всех карточек -->
+      <style>
+        .steps-grid,
+        .two-cols,
+        .herbs-grid,
+        .fruits-grid {
+          align-items: stretch;
+        }
+
+        .scroll-box {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+
+        .scroll-inner {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          word-wrap: break-word;
+          overflow-wrap: break-word;
+        }
+
+        .herb-tag {
+          margin-top: auto;
+        }
+      </style>
+
+      <!-- Путь Мастера -->
       <h2 class="section-title">Путь Мастера</h2>
       <section class="steps-grid">
         <div class="scroll-box step-card">
           <div class="scroll-inner">
-            <div class="step-num">1</div>
-            <h3>Ученик</h3>
-            <p>Приходит в замок без всякого опыта.</p>
+            <div>
+              <div class="step-num">1</div>
+              <h3>Ученик</h3>
+              <p>Входит в замок без опыта.</p>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box step-card">
           <div class="scroll-inner">
-            <div class="step-num">2</div>
-            <h3>Три школы</h3>
-            <p>Осваивает свитки шаг за шагом.</p>
+            <div>
+              <div class="step-num">2</div>
+              <h3>Три школы</h3>
+              <p>Читает свитки по порядку.</p>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box step-card">
           <div class="scroll-inner">
-            <div class="step-num">3</div>
-            <h3>Испытание</h3>
-            <p>Проверяет свои знания.</p>
+            <div>
+              <div class="step-num">3</div>
+              <h3>Испытание</h3>
+              <p>Сдаёт проверку знаний.</p>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box step-card">
           <div class="scroll-inner">
-            <div class="step-num">4</div>
-            <h3>Гильдия</h3>
-            <p>Подаёт заявку как Мастер.</p>
+            <div>
+              <div class="step-num">4</div>
+              <h3>Гильдия</h3>
+              <p>Подаёт заявку Мастера.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -433,241 +514,142 @@
       <section class="two-cols">
         <div class="scroll-box">
           <div class="scroll-inner">
-            <h3>Что предлагает замок</h3>
-            <ul class="guild-list">
-              <li>Обучение с нуля: три школы, от первого ростка до обильного урожая.</li>
-              <li>Уроки-свитки про овощи, фрукты, зелень и микрозелень дома.</li>
-              <li>Испытание Мастера (демонстрационный образец).</li>
-              <li>Зал Мастеров и Манифест Гильдии.</li>
-            </ul>
+            <div>
+              <h3>Что предлагает замок</h3>
+              <ul class="guild-list">
+                <li>Уроки с нуля: три ступени до щедрого урожая.</li>
+                <li>Свитки об овощах, ягодах и микрозелени дома.</li>
+                <li>Демо-испытание на звание Мастера.</li>
+                <li>Зал Мастеров и Устав Гильдии.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box">
           <div class="scroll-inner">
-            <h3>Что ждёт ученика</h3>
-            <ul class="guild-list">
-              <li>Свежая зелень со своего подоконника.</li>
-              <li>Уверенный уход за овощами и фруктами дома.</li>
-              <li>Звание Мастера после обучения и испытания.</li>
-              <li>Право подать заявку в Гильдию мастеров от GRINVIC.</li>
-            </ul>
+            <div>
+              <h3>Что ждёт ученика</h3>
+              <ul class="guild-list">
+                <li>Свежая зелень круглый год на окне.</li>
+                <li>Навыки ухода за домашними плодами.</li>
+                <li>Диплом Мастера после теста.</li>
+                <li>Вход в Гильдию от GRINVIC.</li>
+              </ul>
+            </div>
           </div>
         </div>
-              <!-- Стили для свитков о пользе растений, плодах и гроубоксе -->
-      <style>
-        .section-subtitle {
-          text-align: center;
-          max-width: 720px;
-          margin: -10px auto 26px;
-          color: var(--text-muted);
-          font-size: 16px;
-        }
-
-        .herbs-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 18px;
-        }
-
-        .herb-card h3 {
-          font-size: 21px;
-          margin-bottom: 8px;
-          color: var(--emerald-dark);
-        }
-
-        .herb-card p {
-          font-size: 14.5px;
-          color: var(--text-main);
-          margin-bottom: 10px;
-        }
-
-        .herb-tag {
-          display: inline-block;
-          font-size: 13px;
-          font-style: italic;
-          color: var(--emerald-mid);
-          border-top: 1px dashed var(--gold-border);
-          padding-top: 6px;
-          width: 100%;
-        }
-
-        /* Медицинская пометка */
-        .disclaimer-scroll {
-          margin: 26px 0 36px;
-          background-color: var(--parchment-tint);
-          border: 1px solid var(--gold-border);
-          border-left: 4px solid var(--emerald-dark);
-          border-radius: 4px;
-          padding: 14px 20px;
-          font-size: 14px;
-          color: var(--text-muted);
-        }
-
-        .disclaimer-scroll strong {
-          color: var(--emerald-dark);
-        }
-
-        /* Сетка плодов (4 карточки) */
-        .fruits-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 18px;
-          margin-bottom: 34px;
-        }
-
-        .fruit-card h3 {
-          font-size: 21px;
-          margin-bottom: 6px;
-        }
-
-        .fruit-card p {
-          font-size: 14.5px;
-          color: var(--text-main);
-        }
-
-        /* Широкий свиток про гроубокс */
-        .growbox-scroll .scroll-inner {
-          padding: 26px 28px;
-        }
-
-        .growbox-scroll h2 {
-          font-size: 26px;
-          margin-bottom: 12px;
-        }
-
-        .growbox-scroll p {
-          font-size: 15.5px;
-          margin-bottom: 14px;
-        }
-
-        .growbox-points {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 14px;
-          margin-top: 16px;
-          padding-top: 16px;
-          border-top: 1px solid #DFCFA6;
-        }
-
-        .growbox-point {
-          font-size: 14px;
-          color: var(--text-muted);
-        }
-
-        .growbox-point strong {
-          display: block;
-          color: var(--emerald-dark);
-          font-size: 15px;
-          margin-bottom: 3px;
-        }
-
-        @media (max-width: 820px) {
-          .herbs-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .growbox-points {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        @media (max-width: 560px) {
-          .herbs-grid,
-          .fruits-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      </style>
+      </section>
 
       <!-- Зелень и травы -->
       <h2 class="section-title">Зелень и травы: польза, о которой забыли</h2>
-      <p class="section-subtitle">Свежий лист, сорванный за минуту до подачи на стол, сохраняет эфирные масла и витамины, которые теряются за дни дороги до прилавка.</p>
+      <p class="section-subtitle">Свежий лист прямо с ветки сохраняет аромат и пользу, которые теряются при долгом хранении.</p>
 
       <section class="herbs-grid">
         <div class="scroll-box herb-card">
           <div class="scroll-inner">
-            <h3>Базилик</h3>
-            <p>Содержит эфирные масла и антиоксиданты. Поддерживает пищеварение и наполняет дом тёплым пряным ароматом.</p>
-            <span class="herb-tag">Растёт на светлом окне круглый год</span>
+            <div>
+              <h3>Базилик</h3>
+              <p>Богат эфирными маслами, помогает пищеварению и дарит блюдам яркий пряный вкус.</p>
+            </div>
+            <span class="herb-tag">Любит светлый подоконник</span>
           </div>
         </div>
 
         <div class="scroll-box herb-card">
           <div class="scroll-inner">
-            <h3>Руккола</h3>
-            <p>Богата витамином K, фолатами и горчичными маслами. Бодрит вкус любого салата лёгкой ореховой остротой.</p>
-            <span class="herb-tag">Первый срез уже через 18–20 дней</span>
+            <div>
+              <h3>Руккола</h3>
+              <p>Содержит витамин K и фолаты, добавляет салатам приятную ореховую остринку.</p>
+            </div>
+            <span class="herb-tag">Срез через 18–20 дней</span>
           </div>
         </div>
 
         <div class="scroll-box herb-card">
           <div class="scroll-inner">
-            <h3>Мята и мелисса</h3>
-            <p>Помогают расслабиться вечером, освежают напитки и поддерживают спокойный сон после долгого дня.</p>
-            <span class="herb-tag">Неприхотливы и быстро кустятся</span>
+            <div>
+              <h3>Мята и мелисса</h3>
+              <p>Освежают напитки, помогают снять усталость вечером и настроиться на сон.</p>
+            </div>
+            <span class="herb-tag">Быстро разрастаются в горшке</span>
           </div>
         </div>
 
         <div class="scroll-box herb-card">
           <div class="scroll-inner">
-            <h3>Петрушка и укроп</h3>
-            <p>Классика домашнего огорода: источник витамина C, каротина и хлорофилла в любое время года.</p>
-            <span class="herb-tag">Любят рыхлый грунт и умеренный полив</span>
+            <div>
+              <h3>Петрушка и укроп</h3>
+              <p>Надёжный источник витамина C и хлорофилла для домашнего стола в любой сезон.</p>
+            </div>
+            <span class="herb-tag">Нужен рыхлый грунт и полив</span>
           </div>
         </div>
 
         <div class="scroll-box herb-card">
           <div class="scroll-inner">
-            <h3>Микрозелень</h3>
-            <p>Молодые ростки редиса, гороха и брокколи содержат концентрированный запас ферментов и микроэлементов.</p>
-            <span class="herb-tag">Урожай за 7–10 дней без сложного ухода</span>
+            <div>
+              <h3>Микрозелень</h3>
+              <p>Ростки редиса, гороха и брокколи накапливают максимум ферментов и витаминов.</p>
+            </div>
+            <span class="herb-tag">Урожай готов за 7–10 дней</span>
           </div>
         </div>
 
         <div class="scroll-box herb-card">
           <div class="scroll-inner">
-            <h3>Розмарин и тимьян</h3>
-            <p>Средиземноморские травы, которые ценятся в кулинарии и надолго сохраняют аромат даже в свежей веточке.</p>
-            <span class="herb-tag">Предпочитают яркий свет и лёгкую почву</span>
+            <div>
+              <h3>Розмарин и тимьян</h3>
+              <p>Ароматные травы для запекания и чая, долго сохраняющие эфирные масла.</p>
+            </div>
+            <span class="herb-tag">Предпочитают яркое солнце</span>
           </div>
         </div>
       </section>
 
       <!-- Пометка о здоровье -->
       <div class="disclaimer-scroll">
-        <strong>Слово от Хранителя замка:</strong> сведения о свойствах растений носят ознакомительный и кулинарный характер и не заменяют консультацию врача. При аллергии или индивидуальных ограничениях учитывайте рекомендации специалиста.
+        <strong>Слово Хранителя:</strong> заметки о растениях носят кулинарный и ознакомительный характер и не заменяют совет врача.
       </div>
 
       <!-- Не только зелень -->
       <h2 class="section-title">Не только зелень: в доме рождаются и плоды</h2>
-      <p class="section-subtitle">Когда ученик осваивает свет и питание корней, на подоконнике или стеллаже появляются настоящие ягоды и овощи.</p>
+      <p class="section-subtitle">Освоив свет и питание корней, ученик получает ягоды и овощи прямо в комнате.</p>
 
       <section class="fruits-grid">
         <div class="scroll-box fruit-card">
           <div class="scroll-inner">
-            <h3>Ремонтантная земляника</h3>
-            <p>Компактные сорта цветут и дают сладкие ягоды волнами прямо в горшках при хорошем освещении.</p>
+            <div>
+              <h3>Ремонтантная земляника</h3>
+              <p>Компактные кустики цветут и плодоносят волнами при хорошем освещении.</p>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box fruit-card">
           <div class="scroll-inner">
-            <h3>Томаты черри</h3>
-            <p>Карликовые кусты высотой 30–40 см усыпаны гроздьями ароматных плодов даже зимой.</p>
+            <div>
+              <h3>Томаты черри</h3>
+              <p>Низкорослые сорта дают сладкие гроздья даже в зимние месяцы.</p>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box fruit-card">
           <div class="scroll-inner">
-            <h3>Острый и сладкий перец</h3>
-            <p>Многолетние комнатные сорта живут в доме несколько сезонов и радуют яркими стручками.</p>
+            <div>
+              <h3>Острый и сладкий перец</h3>
+              <p>Многолетние кусты живут несколько сезонов и радуют яркими плодами.</p>
+            </div>
           </div>
         </div>
 
         <div class="scroll-box fruit-card">
           <div class="scroll-inner">
-            <h3>Карликовые цитрусы</h3>
-            <p>Каламондин и комнатный лимон одновременно украшают комнату глянцевой листвой и приносят плоды.</p>
+            <div>
+              <h3>Карликовые цитрусы</h3>
+              <p>Комнатный лимон и каламондин украшают дом и приносят душистый урожай.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -675,26 +657,27 @@
       <!-- Гроубокс: помощник садовода -->
       <section class="scroll-box growbox-scroll">
         <div class="scroll-inner">
-          <h2>Гроубокс: помощник садовода</h2>
-          <p>Не у каждого окна в доме выходят на солнечную сторону. Гроубокс — это закрытый домашний «мини-парник» со светоотражающими стенками, мягкой вентиляцией и правильной фитолампой. В нём растения получают ровно столько света и тепла, сколько нужно для крепкого стебля и богатого урожая.</p>
-          <div class="growbox-points">
-            <div class="growbox-point">
-              <strong>Независимость от погоды</strong>
-              Январская вьюга за окном не мешает цвести клубнике и базилику.
-            </div>
-            <div class="growbox-point">
-              <strong>Контроль климата</strong>
-              Световой день, влажность и приток воздуха работают по расписанию.
-            </div>
-            <div class="growbox-point">
-              <strong>Чистота и порядок</strong>
-              Вся зелень собрана в одном аккуратном модуле без лишней влаги в комнате.
+          <div>
+            <h2>Гроубокс: помощник садовода</h2>
+            <p>Когда окнам не хватает солнца, выручает гроубокс — закрытый домашний модуль с правильной фитолампой, мягкой вентиляцией и светоотражающими стенками.</p>
+            <div class="growbox-points">
+              <div class="growbox-point">
+                <strong>Независимость от погоды</strong>
+                Снег за окном не мешает цвести клубнике и травам.
+              </div>
+              <div class="growbox-point">
+                <strong>Точный климат</strong>
+                Свет, тепло и воздух работают по заданному режиму.
+              </div>
+              <div class="growbox-point">
+                <strong>Порядок в комнате</strong>
+                Вся зелень собрана в одном аккуратном шкафу без сырости.
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      </section>
       <!-- Финальный призыв -->
       <section class="scroll-box" style="margin-top: 34px; text-align: center;">
         <div class="scroll-inner">
