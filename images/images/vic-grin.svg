@@ -1,0 +1,130 @@
+<svg width="360" height="400" viewBox="0 0 360 400" fill="none" xmlns="http://w3.org">
+  <defs>
+    <!-- Градиенты для плаща, бороды, листа и инструментов -->
+    <linearGradient id="cloakGrad" x1="180" y1="150" x2="180" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D633E"/>
+      <stop offset="55%" stop-color="#103A24"/>
+      <stop offset="100%" stop-color="#092416"/>
+    </linearGradient>
+    <linearGradient id="cloakInner" x1="180" y1="160" x2="180" y2="375" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#287A4E"/>
+      <stop offset="100%" stop-color="#124229"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D785"/>
+      <stop offset="50%" stop-color="#C5A455"/>
+      <stop offset="100%" stop-color="#8C6D28"/>
+    </linearGradient>
+    <linearGradient id="leafHat" x1="110" y1="30" x2="250" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A6D943"/>
+      <stop offset="60%" stop-color="#75A82B"/>
+      <stop offset="100%" stop-color="#487518"/>
+    </linearGradient>
+    <linearGradient id="beardGrad" x1="180" y1="150" x2="180" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F3EFE4"/>
+      <stop offset="100%" stop-color="#DDD5C0"/>
+    </linearGradient>
+    <radialGradient id="magicAura" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#8BB836" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#1A5235" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#103A24" stop-opacity="0"/>
+    </radialGradient>
+
+    <style>
+      @keyframes leafSway {
+        0%, 100% { transform: rotate(-2deg); }
+        50% { transform: rotate(3deg); }
+      }
+      @keyframes dropTwinkle {
+        0%, 100% { opacity: 0.2; transform: translateY(0px); }
+        50% { opacity: 0.95; transform: translateY(8px); }
+      }
+      .hat-group {
+        transform-origin: 180px 108px;
+        animation: leafSway 4.5s ease-in-out infinite;
+      }
+      .water-drop-1 { animation: dropTwinkle 2.4s ease-in-out infinite; }
+      .water-drop-2 { animation: dropTwinkle 2.4s ease-in-out 0.8s infinite; }
+      .water-drop-3 { animation: dropTwinkle 2.4s ease-in-out 1.5s infinite; }
+    </style>
+  </defs>
+
+  <!-- Мягкая фоновая аура -->
+  <circle cx="180" cy="205" r="170" fill="url(#magicAura)"/>
+
+  <!-- Задняя пола зелёного плаща -->
+  <path d="M98 185 C74 235 66 315 72 378 H288 C294 315 286 235 262 185 Z" fill="url(#cloakGrad)" stroke="#0B2919" stroke-width="2.5"/>
+
+  <!-- Рукава плаща -->
+  <path d="M104 188 C76 208 58 242 54 274 L86 282 C94 256 108 232 120 218 Z" fill="url(#cloakInner)" stroke="url(#goldTrim)" stroke-width="2"/>
+  <path d="M256 188 C284 208 302 242 306 274 L274 282 C266 256 252 232 240 218 Z" fill="url(#cloakInner)" stroke="url(#goldTrim)" stroke-width="2"/>
+
+  <!-- Передние полы плаща с золотой вышивкой -->
+  <path d="M114 178 L86 378 H156 L176 220 Z" fill="url(#cloakInner)" stroke="url(#goldTrim)" stroke-width="2.2"/>
+  <path d="M246 178 L274 378 H204 L184 220 Z" fill="url(#cloakInner)" stroke="url(#goldTrim)" stroke-width="2.2"/>
+
+  <!-- Брошь-листок на вороте плаща -->
+  <circle cx="180" cy="182" r="13" fill="#103A24" stroke="url(#goldTrim)" stroke-width="2.5"/>
+  <path d="M180 189 C174 183 175 175 180 172 C185 175 186 183 180 189 Z" fill="#8BB836"/>
+
+  <!-- Длинная волнистая белая борода -->
+  <path d="M132 146 C124 185 128 245 144 294 C156 322 170 338 180 344 C190 338 204 322 216 294 C232 245 236 185 228 146 Z" fill="url(#beardGrad)" stroke="#C9BFA8" stroke-width="2"/>
+  <!-- Пряди бороды -->
+  <path d="M156 196 C154 238 158 282 168 318" stroke="#D5CCB8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M204 196 C206 238 202 282 192 318" stroke="#D5CCB8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M180 205 V330" stroke="#D5CCB8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Лицо волшебника -->
+  <path d="M138 112 C138 92 222 92 222 112 V146 C222 168 138 168 138 146 Z" fill="#F4C7A1" stroke="#C9966E" stroke-width="2"/>
+  <!-- Добрые глаза и густые белые брови -->
+  <circle cx="162" cy="128" r="3.8" fill="#1E2B22"/>
+  <circle cx="198" cy="128" r="3.8" fill="#1E2B22"/>
+  <circle cx="163.2" cy="126.8" r="1.2" fill="#FFFFFF"/>
+  <circle cx="199.2" cy="126.8" r="1.2" fill="#FFFFFF"/>
+  <path d="M148 119 Q161 112 173 120" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M187 120 Q199 112 212 119" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Нос и пышные усы -->
+  <path d="M180 128 C175 138 175 144 180 145 C185 144 185 138 180 128 Z" fill="#E3AC82"/>
+  <path d="M180 148 C164 146 146 154 138 166 C154 166 170 160 180 155 C190 160 206 166 222 166 C214 154 196 146 180 148 Z" fill="#FFFFFF" stroke="#D5CCB8" stroke-width="1.5"/>
+
+  <!-- Большой живой зелёный лист на голове вместо шляпы -->
+  <g class="hat-group">
+    <!-- Черенок листа сбоку -->
+    <path d="M226 98 C242 92 254 82 260 72" stroke="#4D781C" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Сам лист, надетый как шапка-берет -->
+    <path d="M114 108 C110 74 146 42 192 48 C222 52 242 74 234 98 C210 106 144 114 114 108 Z" fill="url(#leafHat)" stroke="#3B6112" stroke-width="2.2"/>
+    <!-- Центральная прожилка листа -->
+    <path d="M122 103 Q175 76 230 94" stroke="#BFE86B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M155 88 L146 72 M182 82 L176 62 M206 86 L204 68" stroke="#BFE86B" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- ЛЕВАЯ РУКА (слева на картинке): Садовый совок -->
+  <g>
+    <!-- Деревянная ручка совка -->
+    <rect x="52" y="256" width="12" height="38" rx="5" transform="rotate(-24 52 256)" fill="#8C5828" stroke="#593514" stroke-width="1.8"/>
+    <!-- Металлический золотисто-стальной лоток совка -->
+    <path d="M48 258 L30 222 C26 212 38 204 46 212 L64 248 Z" fill="#D4DCE0" stroke="#7A8A94" stroke-width="2"/>
+    <path d="M46 254 L36 226" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Кисть руки -->
+    <circle cx="66" cy="278" r="13" fill="#F4C7A1" stroke="#C9966E" stroke-width="2"/>
+  </g>
+
+  <!-- ПРАВАЯ РУКА (справа на картинке): Медно-золотая садовая лейка -->
+  <g>
+    <!-- Ручка лейки -->
+    <path d="M294 260 C316 252 328 272 316 292" stroke="url(#goldTrim)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <!-- Корпус лейки -->
+    <path d="M276 266 H312 L318 312 H270 Z" fill="url(#goldTrim)" stroke="#7A5D20" stroke-width="2"/>
+    <!-- Носик лейки -->
+    <path d="M272 298 L242 268 L247 263 L275 288 Z" fill="url(#goldTrim)" stroke="#7A5D20" stroke-width="1.8"/>
+    <!-- Ситечко лейки -->
+    <ellipse cx="242" cy="264" rx="5" ry="9" transform="rotate(-42 242 264)" fill="#E8C975" stroke="#7A5D20" stroke-width="1.8"/>
+    <!-- Кисть руки -->
+    <circle cx="294" cy="278" r="13" fill="#F4C7A1" stroke="#C9966E" stroke-width="2"/>
+    <!-- Светящиеся капельки воды из лейки -->
+    <circle class="water-drop-1" cx="232" cy="276" r="2.8" fill="#8BB836"/>
+    <circle class="water-drop-2" cx="225" cy="285" r="2.4" fill="#A6D943"/>
+    <circle class="water-drop-3" cx="235" cy="292" r="2.2" fill="#8BB836"/>
+  </g>
+</svg>
