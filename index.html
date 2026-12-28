@@ -219,6 +219,36 @@
       transform: translateY(-1px);
     }
   </style>
+  <style>
+  .hero-portrait-wrap {
+    flex: 0 0 310px !important;
+    width: 310px !important;
+    height: 310px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-portrait {
+    width: 310px !important;
+    height: 310px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    flex-shrink: 0 !important;
+  }
+
+  @media (max-width: 820px) {
+    .hero-portrait-wrap,
+    .hero-portrait {
+      width: 240px !important;
+      height: 240px !important;
+      flex: 0 0 240px !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
