@@ -447,47 +447,40 @@
     text-shadow: 0 0 12px rgba(139, 184, 54, 0.7) !important;
   }
 </style>
+  <!-- Стили для портрета волшебника Vic Grin (без обрезки, с мягкой подсветкой) -->
 <style>
   .hero-portrait-wrap {
-    flex: 0 0 320px !important;
-    width: 320px !important;
-    height: 320px !important;
-    border-radius: 50% !important;
-    overflow: hidden !important; /* Обрезает внешний белый ободок картинки */
-    display: flex !important;
+    flex: 0 0 330px;
+    width: 330px;
+    height: auto;
+    display: flex;
     align-items: center;
     justify-content: center;
-    background: transparent !important;
-    /* Мягкое магическое свечение позади медальона */
-    box-shadow:
-      0 0 35px rgba(139, 184, 54, 0.55),
-      0 0 75px rgba(26, 82, 53, 0.35) !important;
+    background: transparent;
   }
 
   .hero-portrait {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-    /* Лёгкий зум 1.13 скрывает белый край самой картинки и выравнивает круг */
-    transform: scale(1.13) !important;
-    border: none !important;
-    box-shadow: none !important;
-    transition: transform 0.4s ease !important;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: none;
+    filter: drop-shadow(0 0 22px rgba(139, 184, 54, 0.45)) drop-shadow(0 6px 18px rgba(16, 58, 36, 0.25));
+    transition: filter 0.4s ease, transform 0.4s ease;
   }
 
   .hero-portrait-wrap:hover .hero-portrait {
-    transform: scale(1.16) !important;
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 30px rgba(139, 184, 54, 0.65)) drop-shadow(0 8px 22px rgba(16, 58, 36, 0.3));
   }
 
   @media (max-width: 820px) {
     .hero-portrait-wrap {
-      width: 250px !important;
-      height: 250px !important;
-      flex: 0 0 250px !important;
+      width: 260px;
+      flex: none;
     }
   }
 </style>
+
 <style>
   /* Запрещаем разрыв слов по одной букве во всех карточках */
   .scroll-inner,
