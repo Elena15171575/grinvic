@@ -1,4 +1,4 @@
-<svg width="360" height="400" viewBox="0 0 360 400" fill="none" xmlns="http://w3.org">
+<svg width="360" height="400" viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Градиенты для плаща, бороды, листа и инструментов -->
     <linearGradient id="cloakGrad" x1="180" y1="150" x2="180" y2="380" gradientUnits="userSpaceOnUse">
