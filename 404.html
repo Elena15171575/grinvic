@@ -1,1 +1,251 @@
-<html><head><meta name="robots" content="noindex"><title>Tilda</title></head><body style="background-color:#eee;"><table style="width:100%; height:100%;"><tr><td style="vertical-align: middle; text-align: center;"><a href="https://tilda.cc"><img src="//tilda.ws/img/logo404.png" border="0" alt="Tilda" /></a></td></tr></table></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Заросшая Оранжерея замка GRINVIC</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <style>
+    @import url('https://googleapis.com');
+
+    :root {
+      --emerald-dark: #103A24;
+      --emerald-mid: #1A5235;
+      --gold-border: #C5A455;
+      --gold-header: #DEC484;
+      --parchment-bg: #F5EEDB;
+      --parchment-card: #FAF6EB;
+      --text-main: #242118;
+      --text-muted: #524B38;
+      --lime-accent: #8BB836;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--parchment-bg);
+      color: var(--text-main);
+      font-size: 19px;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #sprouts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(180deg, #174D31 0%, var(--emerald-dark) 100%);
+      border-bottom: 3px solid var(--gold-border);
+      padding: 20px 24px 22px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 22px rgba(139, 184, 54, 0.45);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 32px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header nav a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #F3E5BE;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    header nav a:hover {
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--lime-accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lost-scroll {
+      background: radial-gradient(circle at top, #FFFDF7 0%, #F3E7C8 100%);
+      border: 2px solid var(--gold-border);
+      border-radius: 6px;
+      box-shadow: 0 12px 34px rgba(16, 58, 36, 0.18), 0 0 28px rgba(139, 184, 54, 0.25);
+      overflow: hidden;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lost-scroll::before,
+    .lost-scroll::after {
+      content: "";
+      display: block;
+      height: 12px;
+      background: linear-gradient(180deg, #EFE0B9 0%, #CFAF63 55%, #A68438 100%);
+      border-bottom: 1px solid #96752C;
+    }
+
+    .lost-scroll::after {
+      border-bottom: none;
+      border-top: 1px solid #96752C;
+    }
+
+    .lost-inner {
+      padding: 36px 32px;
+    }
+
+    .code-404 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--emerald-dark);
+      text-shadow: 0 4px 18px rgba(139, 184, 54, 0.45);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 38px;
+      color: var(--emerald-dark);
+      margin-bottom: 14px;
+    }
+
+    .lost-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 20px;
+      margin-top: 26px;
+    }
+
+    .btn-guild {
+      display: inline-block;
+      background: linear-gradient(180deg, #1E5E3D 0%, var(--emerald-dark) 100%);
+      color: #F6E9C8;
+      border: 1px solid var(--gold-border);
+      padding: 13px 28px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(16, 58, 36, 0.25);
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+
+    .btn-guild:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139, 184, 54, 0.45);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #DFBE69 0%, #B58F38 100%);
+      color: #103A24;
+      border: 1px solid #103A24;
+    }
+
+    @media (max-width: 600px) {
+      .code-404 { font-size: 64px; }
+      h1 { font-size: 30px; }
+      .lost-inner { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sprouts-bg" aria-hidden="true"></div>
+
+  <div class="content-wrapper">
+    <header>
+      <img src="images/logo.png" alt="Герб Гильдии GRINVIC" class="header-logo">
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="school-basic.html">Начальная школа</a>
+        <a href="school-middle.html">Средняя школа</a>
+        <a href="school-master.html">Школа Мастеров</a>
+        <a href="guild.html">Гильдия</a>
+        <a href="exam.html">Испытание</a>
+        <a href="manifest.html">Манифест</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="lost-scroll">
+        <div class="lost-inner">
+          <!-- Авторская векторная иллюстрация потерянного ростка в горшке -->
+          <div style="margin-bottom: 12px;">
+            <svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://w3.org">
+              <circle cx="55" cy="55" r="50" fill="#EFE5C8" stroke="#C5A455" stroke-width="2"/>
+              <path d="M35 64H75L69 90H41L35 64Z" fill="#B86B35" stroke="#6E3B18" stroke-width="2"/>
+              <rect x="31" y="59" width="48" height="6" rx="2" fill="#C97A42" stroke="#6E3B18" stroke-width="1.8"/>
+              <path d="M55 59C55 46 47 38 41 42C36 45 42 52 50 49" stroke="#3B7A4B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M55 48C63 40 72 41 69 47C66 51 59 50 55 48Z" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>
+              <text x="68" y="34" fill="#103A24" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700">?</text>
+            </svg>
+          </div>
+
+          <div class="code-404">404</div>
+          <h1>Тропинка затерялась в Заросшей Оранжерее</h1>
+          <p style="max-width: 600px; margin: 0 auto; color: var(--text-muted);">
+            Похоже, этот свиток ещё не написан или густые лианы укрыли дверь от посторонних глаз. Волшебник <strong>Vic Grin</strong> уже осветил обратную дорогу к главным залам замка.
+          </p>
+
+          <div class="lost-actions">
+            <a href="index.html" class="btn-guild btn-gold">Вернуться в главный зал (На Главную)</a>
+            <a href="school-basic.html" class="btn-guild">В Начальную школу</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer style="background: linear-gradient(180deg, #103A24 0%, #0A2617 100%); border-top: 3px solid #C5A455; color: #E6D8B5; padding: 28px 20px 24px; font-size: 16px;">
+      <div style="max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #B9AA84;">
+        <span>© 2022 Все права на дизайн, код, персонажей и материалы принадлежат ИП Воробьева Елена Борисовна (веб-студия «Сайтлайм»). Любое копирование и использование запрещено.</span>
+        <span>GRINVIC — Гильдия Зелёного Листа.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/mist.js"></script>
+</body>
+</html>
