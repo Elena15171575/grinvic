@@ -843,7 +843,115 @@
       </style>
 
       <!-- Путь Мастера -->
-      <h2 class="section-title">Путь Мастера</h2>
+          <!-- Анимированная полоса: 5 горшков с растущими деревцами и 3 лимончиками на каждом -->
+      <style>
+        .lemon-grove-strip {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: flex-end;
+          gap: 18px 28px;
+          margin: 26px auto 18px;
+          padding: 14px 10px 8px;
+          max-width: 980px;
+        }
+
+        .lemon-pot-unit {
+          width: 145px;
+          height: 165px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+        }
+
+        .lemon-pot-unit svg {
+          width: 100%;
+          height: 100%;
+          overflow: visible;
+        }
+
+        .tree-grow {
+          transform-origin: 75px 118px;
+          animation: sproutTree 6.5s ease-in-out infinite;
+        }
+
+        .lemon-pop {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: ripenLemon 6.5s ease-in-out infinite;
+        }
+
+        .pot-d1 .tree-grow, .pot-d1 .lemon-pop { animation-delay: 0s; }
+        .pot-d2 .tree-grow, .pot-d2 .lemon-pop { animation-delay: 0.35s; }
+        .pot-d3 .tree-grow, .pot-d3 .lemon-pop { animation-delay: 0.7s; }
+        .pot-d4 .tree-grow, .pot-d4 .lemon-pop { animation-delay: 1.05s; }
+        .pot-d5 .tree-grow, .pot-d5 .lemon-pop { animation-delay: 1.4s; }
+
+        @keyframes sproutTree {
+          0%, 8% { transform: scale(0.05); opacity: 0; }
+          28%, 84% { transform: scale(1); opacity: 1; }
+          95%, 100% { transform: scale(0.05); opacity: 0; }
+        }
+
+        @keyframes ripenLemon {
+          0%, 30% { transform: scale(0); opacity: 0; }
+          46%, 82% { transform: scale(1); opacity: 1; }
+          94%, 100% { transform: scale(0); opacity: 0; }
+        }
+
+        @media (max-width: 640px) {
+          .lemon-pot-unit { width: 112px; height: 130px; }
+          .lemon-grove-strip { gap: 12px 14px; }
+        }
+      </style>
+
+      <div id="lemonGroveStrip" class="lemon-grove-strip" aria-hidden="true"></div>
+
+      <script>
+        (function () {
+          const strip = document.getElementById('lemonGroveStrip');
+          if (!strip) return;
+          const delays = ['pot-d1', 'pot-d2', 'pot-d3', 'pot-d4', 'pot-d5'];
+          const svgOpen = '<svg viewBox="0 0 150 170" fill="none" xmlns="http://www.' + 'w3.org/2000/svg">';
+
+          delays.forEach(cls => {
+            const unit = document.createElement('div');
+            unit.className = 'lemon-pot-unit ' + cls;
+            unit.innerHTML = svgOpen +
+              '<g class="tree-grow">' +
+                '<path d="M75 118 C75 94 74 74 75 50" stroke="#5C3B1E" stroke-width="4.5" stroke-linecap="round"/>' +
+                '<path d="M75 92 C60 84 48 76 38 66" stroke="#5C3B1E" stroke-width="3" stroke-linecap="round"/>' +
+                '<path d="M75 86 C90 78 102 70 112 60" stroke="#5C3B1E" stroke-width="3" stroke-linecap="round"/>' +
+                '<path d="M75 68 C64 58 55 48 48 38" stroke="#5C3B1E" stroke-width="2.5" stroke-linecap="round"/>' +
+                '<path d="M75 64 C86 54 95 44 102 34" stroke="#5C3B1E" stroke-width="2.5" stroke-linecap="round"/>' +
+                '<ellipse cx="36" cy="64" rx="13" ry="6.5" transform="rotate(-24 36 64)" fill="#287A4E" stroke="#103A24" stroke-width="1.3"/>' +
+                '<ellipse cx="114" cy="58" rx="13" ry="6.5" transform="rotate(24 114 58)" fill="#287A4E" stroke="#103A24" stroke-width="1.3"/>' +
+                '<ellipse cx="47" cy="36" rx="12" ry="6" transform="rotate(-35 47 36)" fill="#38945F" stroke="#103A24" stroke-width="1.3"/>' +
+                '<ellipse cx="103" cy="32" rx="12" ry="6" transform="rotate(35 103 32)" fill="#38945F" stroke="#103A24" stroke-width="1.3"/>' +
+                '<ellipse cx="75" cy="32" rx="11" ry="15" fill="#8BB836" stroke="#103A24" stroke-width="1.3"/>' +
+                '<ellipse cx="58" cy="76" rx="11" ry="5.5" transform="rotate(-15 58 76)" fill="#8BB836" stroke="#103A24" stroke-width="1.2"/>' +
+                '<ellipse cx="92" cy="72" rx="11" ry="5.5" transform="rotate(15 92 72)" fill="#8BB836" stroke="#103A24" stroke-width="1.2"/>' +
+                '<g class="lemon-pop">' +
+                  '<ellipse cx="44" cy="82" rx="8.5" ry="11" transform="rotate(16 44 82)" fill="#F7D633" stroke="#8C6D14" stroke-width="1.4"/>' +
+                  '<circle cx="42" cy="92" r="2" fill="#F7D633"/>' +
+                  '<ellipse cx="106" cy="76" rx="8.5" ry="11" transform="rotate(-16 106 76)" fill="#F7D633" stroke="#8C6D14" stroke-width="1.4"/>' +
+                  '<circle cx="108" cy="86" r="2" fill="#F7D633"/>' +
+                  '<ellipse cx="75" cy="54" rx="8" ry="10.5" fill="#FFE047" stroke="#8C6D14" stroke-width="1.4"/>' +
+                  '<circle cx="75" cy="64" r="2" fill="#FFE047"/>' +
+                '</g>' +
+              '</g>' +
+              '<ellipse cx="75" cy="118" rx="34" ry="6" fill="#3D2614"/>' +
+              '<path d="M41 118 H109 L101 160 C100 163 97 165 93 165 H57 C53 165 50 163 49 160 L41 118 Z" fill="#C46D3B" stroke="#6E3818" stroke-width="2"/>' +
+              '<rect x="36" y="112" width="78" height="10" rx="3" fill="#D97E48" stroke="#6E3818" stroke-width="2"/>' +
+              '<path d="M44 128 H106" stroke="#E8B86B" stroke-width="1.8" stroke-dasharray="4 4"/>' +
+            '</svg>';
+            strip.appendChild(unit);
+          });
+        })();
+      </script>
+
+      <h2 class="section-title" style="font-size: 44px !important; margin-top: 10px !important; margin-bottom: 24px !important;">Путь Мастера</h2>
+
       <section class="steps-grid">
         <div class="scroll-box step-card">
           <div class="scroll-inner">
