@@ -1298,6 +1298,109 @@
     scrolls.forEach(box => observer.observe(box));
   })();
 </script>
+<!-- Уникальные векторные иконки растений для карточек трав и плодов -->
+<style>
+  .plant-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #FAF6EB 0%, #E7D9B4 100%);
+    border: 1.5px solid #C5A455;
+    box-shadow: 0 0 14px rgba(139, 184, 54, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .scroll-box:hover .plant-badge {
+    transform: scale(1.08) rotate(3deg);
+    box-shadow: 0 0 20px rgba(139, 184, 54, 0.5);
+  }
+</style>
+
+<script>
+  (function () {
+    const svgStart = '<svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.' + 'w3.org/2000/svg">';
+    const svgEnd = '</svg>';
+
+    const iconsMap = {
+      'Базилик': svgStart +
+        '<path d="M16 27V14" stroke="#103A24" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M16 18C9 18 6 12 10 7C14 8 16 13 16 18Z" fill="#76A643" stroke="#103A24" stroke-width="1.6"/>' +
+        '<path d="M16 15C23 15 26 9 22 4C18 5 16 10 16 15Z" fill="#8BB836" stroke="#103A24" stroke-width="1.6"/>' +
+        svgEnd,
+
+      'Руккола': svgStart +
+        '<path d="M16 28V6" stroke="#103A24" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M16 22C10 22 8 18 11 16C13 17 15 19 16 22Z" fill="#76A643" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M16 19C22 19 24 15 21 13C19 14 17 16 16 19Z" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M16 13C11 13 9 9 12 7C14 8 15 10 16 13Z" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M16 10C20 10 22 7 19 5C17 6 16 8 16 10Z" fill="#76A643" stroke="#103A24" stroke-width="1.5"/>' +
+        svgEnd,
+
+      'Мята и мелисса': svgStart +
+        '<path d="M16 28V8" stroke="#103A24" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M16 21L8 16C9 12 13 12 16 17" fill="#76A643" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M16 21L24 16C23 12 19 12 16 17" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M16 13L10 9C11 6 14 6 16 10" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M16 13L22 9C21 6 18 6 16 10" fill="#76A643" stroke="#103A24" stroke-width="1.5"/>' +
+        svgEnd,
+
+      'Петрушка и укроп': svgStart +
+        '<path d="M16 28V12" stroke="#103A24" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="11" cy="14" r="4" fill="#76A643" stroke="#103A24" stroke-width="1.5"/>' +
+        '<circle cx="21" cy="14" r="4" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        '<circle cx="16" cy="9" r="4.2" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        svgEnd,
+
+      'Микрозелень': svgStart +
+        '<path d="M8 26H24" stroke="#8C6D28" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M13 26V15C9 15 7 11 10 9C12 10 13 12 13 15" fill="#8BB836" stroke="#103A24" stroke-width="1.5"/>' +
+        '<path d="M19 26V13C23 13 25 9 22 7C20 8 19 10 19 13" fill="#76A643" stroke="#103A24" stroke-width="1.5"/>' +
+        svgEnd,
+
+      'Розмарин и тимьян': svgStart +
+        '<path d="M16 28V6" stroke="#103A24" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M16 23L10 18M16 23L22 18M16 17L10 12M16 17L22 12M16 11L11 7M16 11L21 7" stroke="#5F8D37" stroke-width="2.4" stroke-linecap="round"/>' +
+        svgEnd,
+
+      'Ремонтантная земляника': svgStart +
+        '<path d="M16 27C10 23 9 14 13 11C15 10 17 10 19 11C23 14 22 23 16 27Z" fill="#D9534F" stroke="#103A24" stroke-width="1.6"/>' +
+        '<path d="M11 11L16 13L21 11L18 7L16 9L14 7L11 11Z" fill="#76A643" stroke="#103A24" stroke-width="1.4"/>' +
+        '<circle cx="14" cy="17" r="0.9" fill="#F5EEDB"/><circle cx="18" cy="17" r="0.9" fill="#F5EEDB"/><circle cx="16" cy="21" r="0.9" fill="#F5EEDB"/>' +
+        svgEnd,
+
+      'Томаты черри': svgStart +
+        '<path d="M10 8Q16 11 23 7" stroke="#103A24" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M13 10V14M20 9V13" stroke="#103A24" stroke-width="1.6"/>' +
+        '<circle cx="12" cy="19" r="5" fill="#E05A47" stroke="#103A24" stroke-width="1.6"/>' +
+        '<circle cx="21" cy="18" r="4.5" fill="#E05A47" stroke="#103A24" stroke-width="1.6"/>' +
+        svgEnd,
+
+      'Острый и сладкий перец': svgStart +
+        '<path d="M19 6C20 8 19 10 18 11" stroke="#5F8D37" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<path d="M15 11C20 10 23 14 21 19C19 24 13 27 9 26C11 23 13 19 13 14C13 12 14 11 15 11Z" fill="#D9534F" stroke="#103A24" stroke-width="1.6"/>' +
+        svgEnd,
+
+      'Карликовые цитрусы': svgStart +
+        '<ellipse cx="16" cy="18" rx="8" ry="6.5" transform="rotate(-15 16 18)" fill="#E8B938" stroke="#103A24" stroke-width="1.6"/>' +
+        '<path d="M17 11C20 7 25 7 25 10C23 12 20 12 17 11Z" fill="#76A643" stroke="#103A24" stroke-width="1.4"/>' +
+        svgEnd
+    };
+
+    document.querySelectorAll('.scroll-inner h3').forEach(h3 => {
+      const title = h3.textContent.trim();
+      if (iconsMap[title]) {
+        const badge = document.createElement('div');
+        badge.className = 'plant-badge';
+        badge.innerHTML = iconsMap[title];
+        h3.parentNode.insertBefore(badge, h3);
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
