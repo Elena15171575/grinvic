@@ -1,0 +1,24 @@
+header nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+}
+
+header nav a {
+  font-size: 20px !important;
+  letter-spacing: 0.4px !important;
+  padding: 6px 6px !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 920px) {
+  header nav {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px 20px !important;
+  }
+}
