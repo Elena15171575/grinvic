@@ -4,3 +4,4 @@ Disallow: /404.html
 Disallow: /cookies.html
 Disallow: /legal.html
 
+Sitemap: https://elena15171575.github.io/grinvic/sitemap.xml
