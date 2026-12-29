@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главное Испытание Гильдии — GRINVIC</title>
+  <meta name="description" content="Итоговый экзаменационный свиток Гильдии GRINVIC: проверка знаний по всем ступеням обучения и вступление в круг Мастеров.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <style>
+    @import url('https://googleapis.com');
+
+    :root {
+      --emerald-dark: #103A24;
+      --emerald-mid: #1A5235;
+      --gold-border: #C5A455;
+      --gold-header: #DEC484;
+      --parchment-bg: #F5EEDB;
+      --parchment-card: #FAF6EB;
+      --parchment-tint: #EFE5C8;
+      --text-main: #242118;
+      --text-muted: #524B38;
+      --lime-accent: #8BB836;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--parchment-bg);
+      color: var(--text-main);
+      font-size: 19px;
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #sprouts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content-wrapper { position: relative; z-index: 1; }
+
+    /* Шапка и меню */
+    header {
+      background: linear-gradient(180deg, #174D31 0%, var(--emerald-dark) 100%);
+      border-bottom: 3px solid var(--gold-border);
+      padding: 22px 24px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-logo {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 22px rgba(139, 184, 54, 0.45);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 36px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header nav a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #F3E5BE;
+      text-decoration: none;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s, text-shadow 0.25s;
+    }
+
+    header nav a:hover,
+    header nav a.active {
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--lime-accent);
+      text-shadow: 0 0 12px rgba(139, 184, 54, 0.7);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+
+    .page-title { text-align: center; font-size: 48px; margin-bottom: 10px; }
+    .page-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 20px;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+
+    /* Свитки */
+    .scroll-box {
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(197, 164, 85, 0.65);
+      border-radius: 4px;
+      box-shadow: 0 6px 22px rgba(26, 82, 53, 0.12), 0 0 18px rgba(139, 184, 54, 0.18);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .scroll-box::before {
+      content: "";
+      display: block;
+      height: 11px;
+      background: linear-gradient(180deg, #EFE0B9 0%, #CFAF63 55%, #A68438 100%);
+      border-bottom: 1px solid #96752C;
+    }
+
+    .scroll-inner { padding: 24px 28px; }
+
+    .question-card {
+      background: var(--parchment-card);
+      border: 1px solid rgba(197, 164, 85, 0.65);
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(26, 82, 53, 0.08);
+    }
+
+    .question-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .q-option {
+      display: block;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border-radius: 4px;
+      background: #F5EEDB;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 17.5px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .q-option:hover {
+      background: #EAE0C3;
+      border-color: #C5A455;
+    }
+
+    .q-option input {
+      margin-right: 11px;
+      accent-color: #103A24;
+      transform: scale(1.2);
+    }
+
+    .btn-guild {
+      display: inline-block;
+      background: linear-gradient(180deg, #1E5E3D 0%, var(--emerald-dark) 100%);
+      color: #F6E9C8;
+      border: 1px solid var(--gold-border);
+      padding: 15px 36px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(16, 58, 36, 0.28);
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+
+    .btn-guild:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(139, 184, 54, 0.45);
+    }
+
+    /* Большой торжественный свиток при сдаче от 70% */
+    .victory-scroll {
+      display: none;
+      margin-top: 34px;
+      background: radial-gradient(circle at top, #FFFDF7 0%, #EFE2BF 100%);
+      border: 3px double #C5A455;
+      border-radius: 8px;
+      padding: 38px 30px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(16, 58, 36, 0.25), 0 0 36px rgba(139, 184, 54, 0.45);
+      animation: scrollAppear 0.6s ease-out forwards;
+    }
+
+    .victory-scroll.show {
+      display: block;
+    }
+
+    @keyframes scrollAppear {
+      0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Большая анимированная галочка */
+    .big-check-circle {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1E5E3D 0%, #103A24 100%);
+      border: 3px solid #C5A455;
+      box-shadow: 0 0 28px rgba(139, 184, 54, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: checkPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes checkPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(139, 184, 54, 0.55); }
+      50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(139, 184, 54, 0.9); }
+    }
+
+    .check-path {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      animation: drawCheck 0.9s ease-out 0.2s forwards;
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .btn-to-guild-big {
+      display: inline-block;
+      margin-top: 22px;
+      background: linear-gradient(180deg, #E2C16B 0%, #B68F38 100%);
+      color: #103A24;
+      border: 2px solid #103A24;
+      padding: 18px 46px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(16, 58, 36, 0.25), 0 0 24px rgba(139, 184, 54, 0.5);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-to-guild-big:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(16, 58, 36, 0.35), 0 0 34px rgba(139, 184, 54, 0.85);
+    }
+
+    .fail-scroll {
+      display: none;
+      margin-top: 28px;
+      background: #F8E2DF;
+      border: 2px solid #C95B4D;
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+      color: #5C1D16;
+    }
+
+    .fail-scroll.show { display: block; }
+
+    @media (max-width: 640px) {
+      .page-title { font-size: 36px; }
+      .btn-to-guild-big { font-size: 24px; padding: 15px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sprouts-bg" aria-hidden="true"></div>
+
+  <div class="content-wrapper">
+    <header>
+      <img src="images/logo.png" alt="Герб Гильдии GRINVIC" class="header-logo">
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="school-basic.html">Начальная школа</a>
+        <a href="school-middle.html">Средняя школа</a>
+        <a href="school-master.html">Школа Мастеров</a>
+        <a href="guild.html">Гильдия</a>
+        <a href="exam.html" class="active">Испытание</a>
+        <a href="manifest.html">Манифест</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Главное Испытание Гильдии GRINVIC</h1>
+      <p class="page-subtitle">Итоговый экзаменационный свиток по материалам всех ступеней обучения. Ответьте на 20 вопросов: при результате <strong>от 70%</strong> откроются врата <strong>Гильдии Мастеров</strong>.</p>
+
+      <form id="finalExamForm"></form>
+
+      <div style="text-align: center; margin-top: 26px;">
+        <button type="button" id="submitFinalExamBtn" class="btn-guild">Завершить Испытание и проверить ответы</button>
+      </div>
+
+      <!-- Плашка при недоборе баллов (< 70%) -->
+      <div id="examFailBox" class="fail-scroll">
+        <h3 style="color: #5C1D16; font-size: 30px; margin-bottom: 8px;" id="failScoreTitle">Результат ниже 70%</h3>
+        <p id="failScoreText" style="margin-bottom: 16px;"></p>
+        <button type="button" id="retryFinalExamBtn" class="btn-guild" style="background: #6E5623;">Пройти Испытание заново</button>
+      </div>
+
+      <!-- Большой торжественный лист-плашка при сдаче от 70% -->
+      <div id="examVictoryBox" class="victory-scroll">
+        <div class="big-check-circle">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+            <path class="check-path" d="M16 33L27 44L49 20" stroke="#A6D943" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div style="font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: #6B6149; margin-bottom: 6px;">Испытание пройдено</div>
+        <h2 style="font-size: 44px; color: #103A24; margin-bottom: 12px;">Вы приняты в Гильдию — поздравляем!</h2>
+        <p id="victoryScoreText" style="font-size: 20px; font-weight: 600; color: #1A5235; margin-bottom: 10px;"></p>
+        <p style="max-width: 660px; margin: 0 auto; font-size: 18.5px; color: #242118;">
+          Совет Мастеров и глава Гильдии <strong>Vic Grin</strong> подтверждают вашу квалификацию. Зелёная отметка о прохождении Испытания уже внесена в <strong>Зал Гильдии</strong> — нажмите на кнопку ниже, чтобы вернуться в Гильдию и оформить ваш сертификат участника.
+        </p>
+
+        <a href="guild.html" class="btn-to-guild-big">В Гильдию! →</a>
+      </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer style="background: linear-gradient(180deg, #103A24 0%, #0A2617 100%); border-top: 3px solid #C5A455; color: #E6D8B5; padding: 32px 20px 26px; font-size: 16px;">
+      <div style="max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(197, 164, 85, 0.3);">
+        <div>
+          <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; color: #DEC484; margin-bottom: 8px; font-weight: 700;">О проекте GRINVIC</div>
+          <p style="line-height: 1.55; color: #D7C8A3; margin-bottom: 10px;">
+            Данный сайт является <strong>некоммерческим демонстрационным образцом</strong>, разработанным для портфолио веб-студии
+            <a href="https://saitlaim.ru/" target="_blank" rel="noopener" style="color: #DEC484;">Сайтлайм</a>.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px 18px;">
+            <a href="legal.html#agreement" style="color: #DEC484;">Пользовательское соглашение</a>
+            <a href="legal.html#privacy" style="color: #DEC484;">Политика конфиденциальности</a>
+            <a href="legal.html#cookies" style="color: #DEC484;">Политика Cookies</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; color: #DEC484; margin-bottom: 8px; font-weight: 700;">Реквизиты разработчика</div>
+          <p style="line-height: 1.55; color: #D7C8A3;">
+            Студия веб-разработки «Сайтлайм»<br>
+            ИП Воробьева Елена Борисовна<br>
+            ИНН 691505013783 | ОГРН 324508100020542<br>
+            г. Мытищи | тел. <a href="tel:+79778005981" style="color: #DEC484;">8-977-800-59-81</a> Елена
+          </p>
+        </div>
+      </div>
+
+      <div style="max-width: 960px; margin: 16px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 15px; color: #B9AA84;">
+        <span>© 2022–2026 Все права на дизайн, код, персонажей и материалы принадлежат ИП Воробьева Елена Борисовна (веб-студия «Сайтлайм»). Любое копирование и использование запрещено.</span>
+        <span>GRINVIC — Гильдия Зелёного Листа.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Скрипт итогового Испытания Гильдии (20 вопросов по всем уровням обучения) -->
+  <script>
+    (function () {
+      const finalQuestions = [
+        { q: "1. Зачем на дно цветочного горшка укладывают слой дренажа?", options: ["Чтобы защитить корни от застоя воды и загнивания", "Чтобы заменить грунт на весь сезон", "Для утяжеления горшка"], correct: 0 },
+        { q: "2. На какую глубину сеют семена томата черри во влажный грунт?", options: ["На 5 см", "На 0,8–1 см", "Оставляют сухими сверху"], correct: 1 },
+        { q: "3. Что нужно сделать сразу при появлении первых семядольных листочков?", options: ["Убрать горшок в темноту", "Снять укрытие (плёнку) и обеспечить яркий свет", "Полить ледяной водой"], correct: 1 },
+        { q: "4. Какой водой правильнее поливать домашние растения и рассаду?", options: ["Отстоянной водой комнатной температуры", "Ледяной водой из-под крана", "Минеральной газированной водой"], correct: 0 },
+        { q: "5. В чём главное преимущество перевалки перед обычной пересадкой?", options: ["С корней полностью смывают землю", "Растение переносят с целым земляным комом без травмы корней", "Растение пересаживают без горшка"], correct: 1 },
+        { q: "6. На какую почку обрезают боковую ветвь для формирования пышной кроны?", options: ["На внутреннюю почку", "На внешнюю почку, смотрящую наружу от ствола", "На самую нижнюю почку у земли"], correct: 1 },
+        { q: "7. На ветках какого порядка у комнатного лимона обычно появляются плоды?", options: ["На центральном стволе", "На ветках 1-го порядка", "На веточках 4-го порядка и выше"], correct: 2 },
+        { q: "8. Что такое пасынкование высокорослых томатов?", options: ["Удаление боковых побегов из пазух листьев", "Подрезка нижних корней", "Опрыскивание листьев на солнце"], correct: 0 },
+        { q: "9. Какой элемент питания в первую очередь отвечает за рост зелёной массы листьев?", options: ["Азот (N)", "Кремний", "Хлор"], correct: 0 },
+        { q: "10. Какие элементы особенно важны растению во время цветения и налива плодов?", options: ["Только чистый азот", "Фосфор (P) и калий (K)", "Натрий"], correct: 1 },
