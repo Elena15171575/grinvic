@@ -511,7 +511,7 @@
     display: flex !important;
     align-items: flex-start !important;
     justify-content: center !important;
-    padding-top: 62px !important;
+    padding-top: 50px !important;
     padding-bottom: 80px !important;
   }
 </style>
@@ -711,31 +711,27 @@
           font-size: 34px;
         }
       }
-         <!-- Первый экран -->
-      <section class="hero" style="min-height: calc(100vh - 165px); display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 28px; padding-bottom: 64px;">
-        
-        <!-- Верхний ряд: квадратный рисунок + полное крупное название -->
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-bottom: 34px; text-align: center;">
-          <img src="images/tile-logo.png" alt="Орнамент замка GRINVIC" class="hero-tile" style="margin: 0; width: 62px; height: 62px;">
-          <h1 style="margin: 0; font-size: clamp(38px, 5vw, 56px); line-height: 1.1;">Гильдия Зелёного Листа</h1>
+    </style>
+
+    <main class="container">
+      <!-- Первый экран -->
+      <section class="hero">
+        <div class="hero-portrait-wrap">
+          <!-- Место для персонажа Vic Grin -->
+          <img src="images/vic-grin.svg" alt="Волшебник Vic Grin — глава Гильдии GRINVIC" class="hero-portrait">
         </div>
 
-        <!-- Нижний ряд: слева портрет Vic Grin, справа текст и кнопка -->
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px 48px; width: 100%;">
-          <div class="hero-portrait-wrap" style="margin: 0;">
-            <img src="images/vic-grin.svg" alt="Волшебник Vic Grin — глава Гильдии GRINVIC" class="hero-portrait">
-          </div>
-
-          <div class="hero-content" style="max-width: 500px; text-align: left;">
-            <p class="hero-lead">Замок GRINVIC, где новичок проходит путь до Мастера домашнего урожая.</p>
-            <blockquote class="hero-quote">
-              «Входи, путник. Здесь даже тот, кто ни разу не сажал семечко, соберёт свой урожай».
-              <span>Vic Grin</span>
-            </blockquote>
-            <a href="school-basic.html" class="btn-guild">Начать обучение</a>
-          </div>
+        <div class="hero-content">
+          <!-- Квадратный витражный изразец -->
+          <img src="images/tile-logo.png" alt="Орнамент замка GRINVIC" class="hero-tile">
+          <h1>Гильдия Зелёного Листа</h1>
+          <p class="hero-lead">Замок GRINVIC, где новичок проходит путь до Мастера домашнего урожая.</p>
+          <blockquote class="hero-quote">
+            «Входи, путник. Здесь даже тот, кто ни разу не сажал семечко, соберёт свой урожай».
+            <span>Vic Grin</span>
+          </blockquote>
+          <a href="school-basic.html" class="btn-guild">Начать обучение</a>
         </div>
-
       </section>
 
       <!-- Путь Мастера -->
