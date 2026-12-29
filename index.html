@@ -514,6 +514,84 @@
     padding-top: 62px !important;
     padding-bottom: 80px !important;
   }
+  /* Единый масштаб, шрифты и размер карточек как в school-basic.html */
+  body {
+    font-size: 19px !important;
+    line-height: 1.65 !important;
+  }
+
+  .container {
+    max-width: 1140px !important;
+    padding: 40px 20px 64px !important;
+  }
+
+  .hero-content h1 {
+    font-size: 46px !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-lead {
+    font-size: 20px !important;
+  }
+
+  .hero-quote {
+    font-size: 18.5px !important;
+  }
+
+  .section-title {
+    font-size: 38px !important;
+    margin: 48px 0 14px !important;
+  }
+
+  .scroll-box {
+    border: 1px solid rgba(197, 164, 85, 0.65) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 6px 22px rgba(26, 82, 53, 0.12), 0 0 18px rgba(139, 184, 54, 0.18) !important;
+  }
+
+  .scroll-box::before {
+    height: 11px !important;
+  }
+
+  .scroll-inner {
+    padding: 24px 26px !important;
+  }
+
+  .step-card h3,
+  .two-cols h3,
+  .scroll-inner h3 {
+    font-size: 23px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .step-card p,
+  .scroll-inner p,
+  .guild-list li {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+  }
+
+  .herbs-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 22px !important;
+  }
+
+  .fruits-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 22px !important;
+  }
+
+  @media (max-width: 900px) {
+    .herbs-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+
+  @media (max-width: 600px) {
+    .herbs-grid,
+    .fruits-grid { grid-template-columns: 1fr !important; }
+    .hero-content h1 { font-size: 36px !important; }
+  }
+
+  
 </style>
 
 <link rel="stylesheet" href="css/menu.css">
