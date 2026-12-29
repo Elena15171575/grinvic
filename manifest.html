@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Манифест Гильдии Зелёного Листа — GRINVIC</title>
+  <meta name="description" content="Манифест и Кодекс Гильдии GRINVIC: обязательства бережно ухаживать, поливать, питать и защищать растения, животных, птиц и светлую сторону ремесла.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <style>
+    @import url('https://googleapis.com');
+
+    :root {
+      --emerald-dark: #103A24;
+      --emerald-mid: #1A5235;
+      --gold-border: #C5A455;
+      --gold-header: #DEC484;
+      --parchment-bg: #F5EEDB;
+      --parchment-card: #FAF6EB;
+      --parchment-tint: #EFE5C8;
+      --text-main: #242118;
+      --text-muted: #524B38;
+      --lime-accent: #8BB836;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--parchment-bg);
+      color: var(--text-main);
+      font-size: 19px;
+      line-height: 1.7;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #sprouts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content-wrapper { position: relative; z-index: 1; }
+
+    /* Шапка и меню */
+    header {
+      background: linear-gradient(180deg, #174D31 0%, var(--emerald-dark) 100%);
+      border-bottom: 3px solid var(--gold-border);
+      padding: 22px 24px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-logo {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 22px rgba(139, 184, 54, 0.45);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 36px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header nav a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #F3E5BE;
+      text-decoration: none;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s, text-shadow 0.25s;
+    }
+
+    header nav a:hover,
+    header nav a.active {
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--lime-accent);
+      text-shadow: 0 0 12px rgba(139, 184, 54, 0.7);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+
+    .page-title { text-align: center; font-size: 48px; margin-bottom: 10px; }
+    .page-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 20px;
+      max-width: 780px;
+      margin: 0 auto 36px;
+    }
+
+    /* Главный свиток Манифеста */
+    .manifest-scroll {
+      background: radial-gradient(circle at top, #FFFDF7 0%, #F4E9CC 100%);
+      border: 2px solid var(--gold-border);
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(16, 58, 36, 0.16), 0 0 26px rgba(139, 184, 54, 0.22);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .manifest-scroll::before,
+    .manifest-scroll::after {
+      content: "";
+      display: block;
+      height: 13px;
+      background: linear-gradient(180deg, #EFE0B9 0%, #CFAF63 55%, #A68438 100%);
+      border-bottom: 1px solid #96752C;
+    }
+
+    .manifest-scroll::after {
+      border-bottom: none;
+      border-top: 1px solid #96752C;
+    }
+
+    .manifest-inner {
+      padding: 36px 40px;
+    }
+
+    .manifest-epigraph {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--emerald-mid);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed #C5A455;
+    }
+
+    .oath-list {
+      list-style: none;
+      margin: 18px 0 30px;
+    }
+
+    .oath-list li {
+      padding: 13px 0 13px 36px;
+      border-bottom: 1px dashed #DFCFA6;
+      position: relative;
+      font-size: 18.5px;
+    }
+
+    .oath-list li:last-child { border-bottom: none; }
+
+    .oath-list li::before {
+      content: "🌿";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      font-size: 18px;
+    }
+
+    /* Памятка по токсичным растениям для животных и птиц */
+    .pets-warning-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 22px 0 30px;
+    }
+
+    .pet-card {
+      background: #FAF6EB;
+      border: 1.5px solid #C5A455;
+      border-radius: 5px;
+      padding: 22px 22px;
+      box-shadow: 0 4px 14px rgba(16, 58, 36, 0.08);
+    }
+
+    .pet-card h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #DFCFA6;
+    }
+
+    .pet-list {
+      padding-left: 20px;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #363022;
+    }
+
+    .pet-list li {
+      margin-bottom: 9px;
+    }
+
+    .light-side-box {
+      background: linear-gradient(165deg, #16492E 0%, #0A2617 100%);
+      color: #F3E5BE;
+      border: 2px solid #C5A455;
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-top: 24px;
+      box-shadow: 0 8px 22px rgba(16, 58, 36, 0.25);
+    }
+
+    .light-side-box h3 {
+      color: #DEC484;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .light-side-box p {
+      color: #E6D8B5;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 820px) {
+      .pets-warning-grid { grid-template-columns: 1fr; }
+      .manifest-inner { padding: 26px 20px; }
+      .page-title { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sprouts-bg" aria-hidden="true"></div>
+
+  <div class="content-wrapper">
+    <header>
+      <img src="images/logo.png" alt="Герб Гильдии GRINVIC" class="header-logo">
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="school-basic.html">Начальная школа</a>
+        <a href="school-middle.html">Средняя школа</a>
+        <a href="school-master.html">Школа Мастеров</a>
+        <a href="guild.html">Гильдия</a>
+        <a href="exam.html">Испытание</a>
+        <a href="manifest.html" class="active">Манифест</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Манифест Гильдии Зелёного Листа</h1>
+      <p class="page-subtitle">Торжественный свод обязательств для каждого в замке GRINVIC — от первого Ученика до Мастера и официального Участника Гильдии.</p>
+
+      <article class="manifest-scroll">
+        <div class="manifest-inner">
+          <div class="manifest-epigraph">
+            «Каждый росток доверяет человеку свою тихую жизнь. Настоящее мастерство начинается не с редкого горшка, а с ежедневной любви, внимания и ответственности за тех, кого мы приручили на своём окне».
+            <div style="font-size: 18px; font-style: normal; color: #6B6149; margin-top: 8px;">— Из первой тетради волшебника Vic Grin</div>
+          </div>
+
+          <h2 style="font-size: 34px; margin-bottom: 10px;">Обязательства Ученика, Мастера и Участника Гильдии</h2>
+          <p>Каждый, кто переступает порог замка <strong>GRINVIC</strong>, обучается в его школах или вступает в круг Гильдии, даёт слово соблюдать семь правил живой заботы:</p>
+
+          <ul class="oath-list">
+            <li><strong>Ухаживать, любить и беречь как живых:</strong> относиться к растениям с теплом и уважением, ведь они — живые существа и полноправная часть нашей домашней жизни, а не бездушный предмет интерьера.</li>
+            <li><strong>Грамотно поливать — без залива и пересушки:</strong> следить за состоянием грунта и вовремя давать чистую, отстоянную воду, строго оберегая корни как от болотного застоя влаги, так и от мучительной пересушки.</li>
+            <li><strong>Вовремя удобрять и подкармливать:</strong> поддерживать силы зелёных питомцев сбалансированным питанием в период роста и цветения, не допуская ни истощения, ни перекорма.</li>
+            <li><strong>Сохранять благоприятный фон и микроклимат для роста:</strong> обеспечивать растениям правильный свет, свежий воздух без ледяных сквозняков, комфортную влажность и спокойную, добрую атмосферу в доме.</li>
+            <li><strong>Делать своевременную подрезку и вовремя отпускать:</strong> аккуратно проводить санитарную и формирующую обрезку, удаляя сухие ветви и листья. А если растение всё же завершило свой земной путь и ушло в светлые миры — не держать засохший куст в горшке, а с благодарностью освободить место для новой жизни.</li>
+            <li><strong>Не сажать, не выращивать и не срывать растения, опасные для людей:</strong> строго избегать любых культур и дикорастущих видов, способных нанести вред здоровью и жизни человека.</li>
+            <li><strong>Беречь домашних животных и птиц от токсичной флоры:</strong> если в доме живут кошки, собаки, грызуны или декоративные птицы, проверять безопасность каждого цветка и не держать в свободном доступе растения, опасные для питомцев.</li>
+          </ul>
+          <style>
+            @import url('https://googleapis.com');
+
+            .seal-action-box {
+              margin-top: 32px;
+              padding-top: 26px;
+              border-top: 1px dashed #C5A455;
+              text-align: center;
+            }
+
+            .btn-accept-manifest {
+              display: inline-block;
+              background: linear-gradient(180deg, #1E5E3D 0%, #103A24 100%);
+              color: #F6E9C8;
+              border: 1.5px solid #C5A455;
+              padding: 15px 34px;
+              font-family: 'Lora', Georgia, serif;
+              font-size: 19.5px;
+              font-weight: 600;
+              border-radius: 4px;
+              cursor: pointer;
+              box-shadow: 0 4px 16px rgba(16, 58, 36, 0.25);
+              transition: transform 0.2s, box-shadow 0.25s;
+            }
+
+            .btn-accept-manifest:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 6px 22px rgba(139, 184, 54, 0.45);
+            }
+
+            .manifest-wax-seal {
+              display: none;
+              margin: 20px auto 0;
+              width: 118px;
+              height: 118px;
+              border-radius: 50%;
+              background: radial-gradient(circle, #226944 0%, #0E3320 100%);
+              border: 3px double #C5A455;
+              color: #DEC484;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              font-family: 'Cormorant Garamond', Georgia, serif;
+              font-weight: 700;
+              font-size: 15px;
+              line-height: 1.2;
+              box-shadow: 0 0 26px rgba(139, 184, 54, 0.65);
+              animation: stampSeal 0.45s ease-out forwards;
+            }
+
+            .manifest-wax-seal.stamped {
+              display: inline-flex;
+            }
+
+            @keyframes stampSeal {
+              0% { transform: scale(1.4); opacity: 0; }
+              100% { transform: scale(1); opacity: 1; }
+            }
+          </style>
+
+          <h2 style="font-size: 34px; margin: 12px 0 8px;">Памятка Гильдии: растения, опасные для животных и птиц</h2>
+          <p style="color: #524B38;">Перед тем как принести новый горшок в дом, проверьте, безопасен ли он для ваших пушистых и пернатых друзей:</p>
+
+          <div class="pets-warning-grid">
+            <div class="pet-card">
+              <h3>🐾 Опасны для кошек и собак</h3>
+              <ul class="pet-list">
+                <li><strong>Молочай (эуфорбия, пуансеттия):</strong> едкий млечный сок вызывает ожоги слизистой, рвоту и раздражение кожи.</li>
+                <li><strong>Диффенбахия, монстера, филодендрон, замиокулькас и спатифиллум:</strong> содержат нерастворимые оксалаты, вызывающие сильный отёк пасти и гортани.</li>
+                <li><strong>Лилии и азалии:</strong> крайне токсичны для почек и сердца (для кошек опасна даже пыльца и вода из вазы).</li>
+                <li><strong>Алоэ вера и каланхоэ:</strong> при поедании вызывают расстройство пищеварения и угнетение нервной системы.</li>
+                <li><strong>Драцена и сансевиерия (щучий хвост):</strong> содержат сапонины, провоцирующие тошноту и слабость.</li>
+              </ul>
+            </div>
+
+            <div class="pet-card">
+              <h3>🦜 Опасны для декоративных птиц</h3>
+              <ul class="pet-list">
+                <li><strong>Пеларгония (комнатная герань):</strong> эфирные масла в листьях вызывают тяжёлое отравление и нарушение работы нервной системы у попугаев и канареек.</li>
+                <li><strong>Авокадо (листья, кора, косточка и плод):</strong> содержит токсин персин, смертельно опасный для сердца и дыхания птиц.</li>
+                <li><strong>Плющ (хедера) и некоторые виды папоротников:</strong> вызывают расстройство зоба, желудка и судороги при поклёвывании.</li>
+                <li><strong>Фикус (млечный сок):</strong> вызывает сильное раздражение слизистых оболочек и пищеварительного тракта.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Заключительный завет о светлой стороне ремесла -->
+          <div class="light-side-box">
+            <h3>✦ Светлая сторона ремесла и чистота закона</h3>
+            <p>Каждый Ученик, Мастер и Участник Гильдии строго обязуется <strong>не сажать, не выращивать и не распространять запрещённые законодательством растения, опасные для здоровья</strong>, чтобы никогда не запятнать светлую сторону домашнего растениеводства, культуры гроу-шопов и чистого мира растений.</p>
+          </div>
+
+          <!-- Интерактивное принятие Манифеста -->
+          <div class="seal-action-box">
+            <button type="button" id="acceptManifestBtn" class="btn-accept-manifest">Скрепить Манифест печатью согласия</button>
+            <div id="manifestSealBadge" class="manifest-wax-seal">
+              <span>GRINVIC</span>
+              <span style="font-size: 12px; color: #A6D943; margin-top: 3px;">ПРИНЯТО</span>
+            </div>
+            <p id="manifestSealText" style="font-size: 16px; color: #524B38; margin-top: 12px;">Нажмите кнопку, чтобы дать слово Хранителя Зелёного Листа.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer style="background: linear-gradient(180deg, #103A24 0%, #0A2617 100%); border-top: 3px solid #C5A455; color: #E6D8B5; padding: 32px 20px 26px; font-size: 16px;">
+      <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(197, 164, 85, 0.3);">
+        <div>
+          <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; color: #DEC484; margin-bottom: 8px; font-weight: 700;">О проекте GRINVIC</div>
+          <p style="line-height: 1.55; color: #D7C8A3; margin-bottom: 10px;">
+            Данный сайт является <strong>некоммерческим демонстрационным образцом</strong>, разработанным для портфолио веб-студии
+            <a href="https://saitlaim.ru/" target="_blank" rel="noopener" style="color: #DEC484;">Сайтлайм</a>.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px 18px;">
+            <a href="legal.html#agreement" style="color: #DEC484;">Пользовательское соглашение</a>
+            <a href="legal.html#privacy" style="color: #DEC484;">Политика конфиденциальности</a>
+            <a href="legal.html#cookies" style="color: #DEC484;">Политика Cookies</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; color: #DEC484; margin-bottom: 8px; font-weight: 700;">Реквизиты разработчика</div>
+          <p style="line-height: 1.55; color: #D7C8A3;">
+            Студия веб-разработки «Сайтлайм»<br>
+            ИП Воробьева Елена Борисовна<br>
+            ИНН 691505013783 | ОГРН 324508100020542<br>
+            г. Мытищи | тел. <a href="tel:+79778005981" style="color: #DEC484;">8-977-800-59-81</a> Елена
+          </p>
+        </div>
+      </div>
+
+      <div style="max-width: 1000px; margin: 16px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 15px; color: #B9AA84;">
+        <span>© 2022 Все права на дизайн, код, персонажей и материалы принадлежат ИП Воробьева Елена Борисовна (веб-студия «Сайтлайм»). Любое копирование и использование запрещено.</span>
+        <span>GRINVIC — Гильдия Зелёного Листа.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('acceptManifestBtn');
+      const seal = document.getElementById('manifestSealBadge');
+      const text = document.getElementById('manifestSealText');
+
+      function stampOath() {
+        btn.style.display = 'none';
+        seal.classList.add('stamped');
+        text.innerHTML = '<strong>Слово Хранителя дано!</strong> Свиток Манифеста скреплён печатью Гильдии Зелёного Листа.';
+        text.style.color = '#103A24';
+      }
+
+      if (localStorage.getItem('grinvic_manifest_accepted') === '1') {
+        stampOath();
+      }
+
+      btn.addEventListener('click', () => {
+        localStorage.setItem('grinvic_manifest_accepted', '1');
+        stampOath();
+      });
+    })();
+  </script>
+
+  <script src="js/mist.js"></script>
+</body>
+</html>
