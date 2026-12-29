@@ -386,3 +386,96 @@
         { q: "8. Что такое пасынкование высокорослых томатов?", options: ["Удаление боковых побегов из пазух листьев", "Подрезка нижних корней", "Опрыскивание листьев на солнце"], correct: 0 },
         { q: "9. Какой элемент питания в первую очередь отвечает за рост зелёной массы листьев?", options: ["Азот (N)", "Кремний", "Хлор"], correct: 0 },
         { q: "10. Какие элементы особенно важны растению во время цветения и налива плодов?", options: ["Только чистый азот", "Фосфор (P) и калий (K)", "Натрий"], correct: 1 },
+        { q: "11. Почему орхидею Фаленопсис сажают в прозрачный горшок и сосновую кору?", options: ["Её корни участвуют в фотосинтезе и требуют воздуха", "Чтобы быстрее вымывать грунт", "Чтобы растение не росло вверх"], correct: 0 },
+        { q: "12. Как понять по корням орхидеи, что ей пора устроить полив погружением?", options: ["Корни ярко-зелёные", "Корни приобрели серебристо-серый оттенок", "Листья полностью пожелтели"], correct: 1 },
+        { q: "13. Какой водой разрешается поливать хищную венерину мухоловку?", options: ["Обычной водопроводной водой", "Только дистиллированной или деионизированной водой без солей", "Водой с удобрением для роз"], correct: 1 },
+        { q: "14. В какой субстрат сажают венерину мухоловку и росянку?", options: ["В питательный чернозём с перегноем", "В кислый верховой торф с перлитом без удобрений", "В обычную садовую землю с золой"], correct: 1 },
+        { q: "15. Зачем в искусстве бонсай на ветви накладывают проволоку (лигатуру)?", options: ["Чтобы задать ветвям и стволу гармоничный изгиб и зафиксировать его", "Для защиты от вредителей", "Для ускорения созревания плодов"], correct: 0 },
+        { q: "16. Что такое нэбари в композиции бонсай?", options: ["Мощное, равномерно расходящееся у поверхности почвы основание корней", "Верхушечная цветочная почка", "Специальный секатор"], correct: 0 },
+        { q: "17. Зачем в гроубоксе устанавливают угольный фильтр вместе с канальным вентилятором?", options: ["Для очистки выходящего воздуха и устранения запахов", "Для подогрева воды в поддоне", "Для освещения нижних листьев"], correct: 0 },
+        { q: "18. Какой световой режим обычно выставляют на таймере в гроубоксе на стадии активного роста?", options: ["2 часа света и 22 часа темноты", "16–18 часов света и 6–8 часов темноты", "Свет включают раз в неделю"], correct: 1 },
+        { q: "19. Что помогает владельцу салона или гроу-шопа работать прозрачно и без претензий госслужб?", options: ["Правильные коды ОКВЭД, сертификаты соответствия на товары и кассовая дисциплина", "Отсутствие любых документов на товар", "Работа без регистрации деятельности"], correct: 0 },
+        { q: "20. Как называется почётное звание выпускника, сдавшего итоговое Испытание и вступившего в Гильдию?", options: ["Новичок подоконника", "Сертифицированный Мастер Гильдии GRINVIC", "Хранитель чердака"], correct: 1 }
+      ];
+
+      const form = document.getElementById('finalExamForm');
+      const submitBtn = document.getElementById('submitFinalExamBtn');
+      const retryBtn = document.getElementById('retryFinalExamBtn');
+      const victoryBox = document.getElementById('examVictoryBox');
+      const victoryScoreText = document.getElementById('victoryScoreText');
+      const failBox = document.getElementById('examFailBox');
+      const failScoreTitle = document.getElementById('failScoreTitle');
+      const failScoreText = document.getElementById('failScoreText');
+
+      function renderFinalExam() {
+        form.innerHTML = '';
+        victoryBox.classList.remove('show');
+        failBox.classList.remove('show');
+        submitBtn.style.display = 'inline-block';
+
+        finalQuestions.forEach((item, qIndex) => {
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          let html = '<h3>' + item.q + '</h3>';
+          item.options.forEach((opt, oIndex) => {
+            html +=
+              '<label class="q-option">' +
+                '<input type="radio" name="fq_' + qIndex + '" value="' + oIndex + '">' +
+                opt +
+              '</label>';
+          });
+          card.innerHTML = html;
+          form.appendChild(card);
+        });
+      }
+
+      submitBtn.addEventListener('click', () => {
+        let score = 0;
+        let answered = 0;
+
+        finalQuestions.forEach((item, qIndex) => {
+          const selected = form.querySelector('input[name="fq_' + qIndex + '"]:checked');
+          if (selected) {
+            answered++;
+            if (parseInt(selected.value, 10) === item.correct) score++;
+          }
+        });
+
+        if (answered < finalQuestions.length) {
+          failScoreTitle.textContent = 'Ответьте на все вопросы свитка';
+          failScoreText.textContent = 'Вы дали ответ на ' + answered + ' из ' + finalQuestions.length + ' вопросов. Заполните оставшиеся пункты, чтобы завершить Испытание.';
+          failBox.classList.add('show');
+          failBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const percent = Math.round((score / finalQuestions.length) * 100);
+        submitBtn.style.display = 'none';
+        failBox.classList.remove('show');
+
+        if (percent >= 70) {
+          // Сохраняем отметку о прохождении для Зала Гильдии (guild.html)
+          localStorage.setItem('grinvic_guild_exam_passed', '1');
+          victoryScoreText.textContent = 'Ваш результат: ' + percent + '% (' + score + ' из ' + finalQuestions.length + ' верных ответов)';
+          victoryBox.classList.add('show');
+          victoryBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          failScoreTitle.textContent = 'Результат: ' + percent + '% (' + score + ' из ' + finalQuestions.length + ')';
+          failScoreText.textContent = 'Для вступления в Гильдию необходимо набрать не менее 70% правильных ответов. Пересмотрите свитки обучения и попробуйте пройти Испытание ещё раз!';
+          failBox.classList.add('show');
+          failBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      retryBtn.addEventListener('click', () => {
+        renderFinalExam();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderFinalExam();
+    })();
+  </script>
+
+  <script src="js/mist.js"></script>
+</body>
+</html>
