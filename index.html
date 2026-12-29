@@ -501,18 +501,23 @@
   }
 </style>
 <style>
-  .hero-portrait {
-    transform: scale(1.07) translateY(6px) !important;
-    object-position: center top !important;
-  }
-  .hero-portrait-wrap:hover .hero-portrait {
+   .hero-portrait-wrap:hover .hero-portrait {
     transform: scale(1.10) translateY(6px) !important;
+  }
+
+  /* Полноэкранный первый экран, чтобы «Путь Мастера» не обрезался снизу */
+  main > section:first-of-type {
+    min-height: calc(100vh - 165px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding-top: 40px !important;
+    padding-bottom: 60px !important;
   }
 </style>
 <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-
 
   <!-- Слой для фоновой анимации ростков -->
   <div id="sprouts-bg" aria-hidden="true"></div>
