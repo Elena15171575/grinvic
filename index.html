@@ -505,16 +505,17 @@
     transform: scale(1.10) translateY(6px) !important;
   }
 
-  /* Полноэкранный первый экран, чтобы «Путь Мастера» не обрезался снизу */
+  /* Первый экран: аккуратный отступ сверху и «Путь Мастера» ниже по скроллу */
   main > section:first-of-type {
     min-height: calc(100vh - 165px) !important;
     display: flex !important;
-    align-items: center !important;
+    align-items: flex-start !important;
     justify-content: center !important;
-    padding-top: 40px !important;
-    padding-bottom: 60px !important;
+    padding-top: 48px !important;
+    padding-bottom: 80px !important;
   }
 </style>
+
 <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
