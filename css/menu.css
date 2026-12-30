@@ -1,0 +1,123 @@
+/* Убираем боковой сдвиг при переходе между страницами разной высоты */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Шапка и меню с салатовым подчёркиванием и свечением */
+header {
+  padding: 22px 24px 24px !important;
+}
+
+.header-logo {
+  width: 74px !important;
+  height: 74px !important;
+  border: none !important;
+  box-shadow: 0 0 22px rgba(139, 184, 54, 0.45) !important;
+  margin-bottom: 16px !important;
+}
+
+header nav {
+  max-width: 1380px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px 24px !important;
+  padding: 4px 10px !important;
+  margin: 0 auto !important;
+}
+
+header nav a {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  padding: 6px 8px !important;
+  border-bottom: 2px solid transparent !important;
+  transition: color 0.25s, border-color 0.25s, text-shadow 0.25s !important;
+  white-space: nowrap !important;
+}
+
+header nav a:hover,
+header nav a.active {
+  color: #FFFFFF !important;
+  border-bottom: 2px solid #8BB836 !important;
+  text-shadow: 0 0 12px rgba(139, 184, 54, 0.7) !important;
+}
+
+/* Стройный контейнер по центру и сетка карточек для главной страницы */
+.container {
+  max-width: 1140px !important;
+  margin: 0 auto !important;
+  padding: 56px 20px 88px !important;
+}
+
+.steps-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 24px !important;
+}
+
+.two-cols {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 28px !important;
+}
+
+.herbs-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 24px !important;
+}
+
+.fruits-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 24px !important;
+}
+
+/* Планшеты */
+@media (max-width: 900px) {
+  .steps-grid,
+  .herbs-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Смартфоны */
+@media (max-width: 768px) {
+  header nav {
+    gap: 8px 16px !important;
+  }
+  header nav a {
+    font-size: 20px !important;
+    padding: 5px 6px !important;
+  }
+  .hero-top-title {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .hero-top-title h1 {
+    white-space: normal !important;
+    font-size: 32px !important;
+  }
+  .hero-main-row {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 20px !important;
+  }
+  .hero-portrait-wrap {
+    width: 220px !important;
+    height: 220px !important;
+    flex: none !important;
+    margin: 0 auto !important;
+  }
+  .steps-grid,
+  .two-cols,
+  .herbs-grid,
+  .fruits-grid,
+  .growbox-points,
+  .lessons-grid,
+  footer > div:first-of-type {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
