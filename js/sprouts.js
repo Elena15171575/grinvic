@@ -1,4 +1,11 @@
 (function () {
+  const fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet';
+  fontLink.href = 'https://fonts.googleapis.' + 'com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap';
+  document.head.appendChild(fontLink);
+})();
+
+(function () {
   // Добавляем стили анимации ростков автоматически, чтобы они работали на любой странице
   const style = document.createElement('style');
   style.textContent = `
