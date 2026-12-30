@@ -78,3 +78,17 @@
   setTimeout(spawnSprout, 1300);
   setInterval(spawnSprout, 2600);
 })();
+
+// Автоматический типограф: убираем висячие предлоги и союзы во всех текстах и карточках
+(function () {
+  const regex = /(^|[\s(>«„])(а|в|во|до|за|и|из|к|ко|на|не|ни|но|о|об|от|по|под|при|про|с|со|у|или|для|без|над|через)\s+/gi;
+  const selectors = 'p, li, h1, h2, h3, blockquote, .herb-tag, .growbox-point, .disclaimer-scroll';
+
+  document.querySelectorAll(selectors).forEach(el => {
+    el.childNodes.forEach(node => {
+      if (node.nodeType === 3) {
+        node.nodeValue = node.nodeValue.replace(regex, '$1$2\u00A0');
+      }
+    });
+  });
+})();
