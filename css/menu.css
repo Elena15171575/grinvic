@@ -1,4 +1,44 @@
- header nav {
+/* Убираем горизонтальный сдвиг меню при разной высоте страниц */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Жёсткая фиксация шапки и меню без скачков */
+header {
+  min-height: 158px !important;
+  padding: 22px 24px 24px !important;
+  box-sizing: border-box !important;
+}
+
+.header-logo {
+  width: 74px !important;
+  height: 74px !important;
+  margin-bottom: 16px !important;
+  display: inline-block !important;
+}
+
+header nav {
+  min-height: 44px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 14px 36px !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+}
+
+header nav a {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 23px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  padding: 6px 10px !important;
+  white-space: nowrap !important;
+}
+
+header nav {
   display: flex !important;
   flex-wrap: nowrap !important;
   justify-content: space-between !important;
