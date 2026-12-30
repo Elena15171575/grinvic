@@ -1,9 +1,4 @@
-/* Убираем сдвиг страницы при переходе между короткими и длинными разделами */
-html {
-  scrollbar-gutter: stable;
-}
-
-/* Возвращаем наше крупное, просторное меню */
+/* Просторная шапка и крупное меню с салатовым подчёркиванием и свечением */
 header {
   padding: 22px 24px 24px !important;
 }
@@ -11,6 +6,8 @@ header {
 .header-logo {
   width: 74px !important;
   height: 74px !important;
+  border: none !important;
+  box-shadow: 0 0 22px rgba(139, 184, 54, 0.45) !important;
   margin-bottom: 16px !important;
 }
 
@@ -31,94 +28,23 @@ header nav a {
   letter-spacing: 0.6px !important;
   padding: 6px 10px !important;
   border-bottom: 2px solid transparent !important;
-  white-space: nowrap !important;
+  transition: color 0.25s, border-color 0.25s, text-shadow 0.25s !important;
 }
 
-/* Мобильная адаптация (с сохранением крупного читаемого шрифта в меню) */
+header nav a:hover,
+header nav a.active {
+  color: #FFFFFF !important;
+  border-bottom: 2px solid #8BB836 !important;
+  text-shadow: 0 0 12px rgba(139, 184, 54, 0.7) !important;
+}
+
+/* Аккуратная адаптация для телефонов без потери размера и подчёркивания */
 @media (max-width: 768px) {
-  header {
-    padding: 18px 14px 20px !important;
-  }
-
-  .header-logo {
-    width: 60px !important;
-    height: 60px !important;
-    margin-bottom: 12px !important;
-  }
-
   header nav {
-    gap: 10px 18px !important;
+    gap: 8px 18px !important;
   }
-
   header nav a {
     font-size: 20px !important;
     padding: 5px 8px !important;
-  }
-
-  .container {
-    padding: 26px 14px 48px !important;
-  }
-
-  .hero-top-title {
-    flex-direction: column !important;
-    gap: 12px !important;
-    margin-bottom: 22px !important;
-  }
-
-  .hero-top-title h1 {
-    white-space: normal !important;
-    font-size: 32px !important;
-    line-height: 1.15 !important;
-  }
-
-  .hero-main-row {
-    flex-direction: column !important;
-    text-align: center !important;
-    gap: 20px !important;
-  }
-
-  .hero-portrait-wrap {
-    width: 220px !important;
-    height: 220px !important;
-    flex: none !important;
-    margin: 0 auto !important;
-  }
-
-  .hero-quote {
-    border-left: none !important;
-    border-top: 2px solid #C5A455 !important;
-    border-bottom: 2px solid #C5A455 !important;
-    padding: 10px 0 !important;
-    font-size: 17px !important;
-  }
-
-  .section-title {
-    font-size: 28px !important;
-    margin: 38px 0 14px !important;
-  }
-
-  .lemon-pot-unit {
-    width: 95px !important;
-    height: 110px !important;
-  }
-
-  .lemon-grove-strip {
-    gap: 10px 12px !important;
-    margin-bottom: 30px !important;
-  }
-
-  .steps-grid,
-  .two-cols,
-  .herbs-grid,
-  .fruits-grid,
-  .growbox-points,
-  .lessons-grid,
-  footer > div:first-of-type {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-  }
-
-  .scroll-inner {
-    padding: 20px 18px !important;
   }
 }
