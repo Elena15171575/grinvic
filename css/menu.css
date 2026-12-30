@@ -1,9 +1,13 @@
-/* Убираем боковой сдвиг при переходе между страницами разной высоты */
+/* =========================================================
+   ЕДИНЫЕ СТИЛИ ШАПКИ, МЕНЮ И АДАПТАЦИИ ЗАМКА GRINVIC
+   ========================================================= */
+
+/* 1. Стабилизация полосы прокрутки (убирает боковой сдвиг страниц) */
 html {
   scrollbar-gutter: stable;
 }
 
-/* Шапка и меню с салатовым подчёркиванием и свечением */
+/* 2. Шапка и герб */
 header {
   padding: 22px 24px 24px !important;
 }
@@ -16,24 +20,27 @@ header {
   margin-bottom: 16px !important;
 }
 
+/* 3. Крупное меню в одну ровную линию (24px) */
 header nav {
-  max-width: 1380px !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 4px 10px !important;
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  gap: 12px 24px !important;
-  padding: 4px 10px !important;
-  margin: 0 auto !important;
+  align-items: center !important;
+  gap: 12px 18px !important;
 }
 
 header nav a {
-  font-size: 22px !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 24px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.5px !important;
-  padding: 6px 8px !important;
+  letter-spacing: 0.4px !important;
+  padding: 6px 6px !important;
   border-bottom: 2px solid transparent !important;
-  transition: color 0.25s, border-color 0.25s, text-shadow 0.25s !important;
   white-space: nowrap !important;
+  transition: color 0.25s, border-color 0.25s, text-shadow 0.25s !important;
 }
 
 header nav a:hover,
@@ -43,7 +50,7 @@ header nav a.active {
   text-shadow: 0 0 12px rgba(139, 184, 54, 0.7) !important;
 }
 
-/* Стройный контейнер по центру и сетка карточек для главной страницы */
+/* 4. Единый контейнер и сетка карточек для главной страницы */
 .container {
   max-width: 1140px !important;
   margin: 0 auto !important;
@@ -74,7 +81,7 @@ header nav a.active {
   gap: 24px !important;
 }
 
-/* Планшеты */
+/* 5. Адаптация для планшетов (до 900px) */
 @media (max-width: 900px) {
   .steps-grid,
   .herbs-grid {
@@ -82,34 +89,40 @@ header nav a.active {
   }
 }
 
-/* Смартфоны */
+/* 6. Адаптация для смартфонов (до 768px) */
 @media (max-width: 768px) {
   header nav {
     gap: 8px 16px !important;
   }
+
   header nav a {
     font-size: 20px !important;
     padding: 5px 6px !important;
   }
+
   .hero-top-title {
     flex-direction: column !important;
     gap: 12px !important;
   }
+
   .hero-top-title h1 {
     white-space: normal !important;
     font-size: 32px !important;
   }
+
   .hero-main-row {
     flex-direction: column !important;
     text-align: center !important;
     gap: 20px !important;
   }
+
   .hero-portrait-wrap {
     width: 220px !important;
     height: 220px !important;
     flex: none !important;
     margin: 0 auto !important;
   }
+
   .steps-grid,
   .two-cols,
   .herbs-grid,
