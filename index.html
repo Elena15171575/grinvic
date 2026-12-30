@@ -61,6 +61,12 @@
     .content-wrapper { position: relative; z-index: 1; }
 
     /* Шапка и меню */
+       /* Убираем сдвиг страницы при разной высоте разделов */
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    /* Шапка и единое ровное меню в одну строчку */
     header {
       background: linear-gradient(180deg, #174D31 0%, var(--emerald-dark) 100%);
       border-bottom: 3px solid var(--gold-border);
@@ -83,8 +89,9 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px 36px;
-      max-width: 1240px;
+      align-items: center;
+      gap: 12px 24px;
+      max-width: 1360px;
       margin: 0 auto;
     }
 
@@ -92,10 +99,10 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: #F3E5BE;
       text-decoration: none;
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 600;
-      letter-spacing: 0.6px;
-      padding: 6px 10px;
+      letter-spacing: 0.5px;
+      padding: 6px 8px;
       border-bottom: 2px solid transparent;
       transition: color 0.25s, border-color 0.25s, text-shadow 0.25s;
     }
@@ -107,17 +114,16 @@
       text-shadow: 0 0 12px rgba(139, 184, 54, 0.7);
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
+    @media (max-width: 768px) {
+      header nav {
+        gap: 8px 16px;
+      }
+      header nav a {
+        font-size: 19px;
+        padding: 5px 6px;
+      }
     }
 
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      color: var(--emerald-dark);
-      font-weight: 700;
-    }
 
     /* Обновлённый первый экран: сверху квадрат + заголовок в 1 строку, ниже крупный Дед + текст */
     .hero-block {
