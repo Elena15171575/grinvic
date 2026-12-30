@@ -27,3 +27,88 @@ header nav a {
     font-size: 21px !important;
   }
 }
+/* Единая мобильная адаптация для смартфонов (экраны до 768px) */
+@media (max-width: 768px) {
+  header {
+    padding: 16px 12px 18px !important;
+  }
+
+  .header-logo {
+    width: 56px !important;
+    height: 56px !important;
+    margin-bottom: 10px !important;
+  }
+
+  header nav {
+    gap: 6px 12px !important;
+  }
+
+  header nav a {
+    font-size: 17px !important;
+    padding: 4px 6px !important;
+  }
+
+  .container {
+    padding: 26px 14px 48px !important;
+  }
+
+  .hero-top-title {
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .hero-top-title h1 {
+    white-space: normal !important;
+    font-size: 32px !important;
+  }
+
+  .hero-main-row {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 22px !important;
+  }
+
+  .hero-portrait-wrap {
+    width: 230px !important;
+    height: 230px !important;
+    flex: none !important;
+  }
+
+  .hero-quote {
+    border-left: none !important;
+    border-top: 2px solid #C5A455 !important;
+    border-bottom: 2px solid #C5A455 !important;
+    padding: 10px 0 !important;
+  }
+
+  .section-title {
+    font-size: 28px !important;
+    margin: 38px 0 14px !important;
+  }
+
+  /* Все многоколоночные сетки и подвал в одну удобную колонку */
+  .steps-grid,
+  .two-cols,
+  .herbs-grid,
+  .fruits-grid,
+  .growbox-points,
+  footer > div:first-of-type {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .scroll-inner {
+    padding: 20px 18px !important;
+  }
+
+  .lemon-pot-unit {
+    width: 96px !important;
+    height: 112px !important;
+  }
+
+  .lemon-grove-strip {
+    gap: 10px 12px !important;
+    margin-bottom: 32px !important;
+  }
+}
