@@ -956,6 +956,64 @@
   </script>
    <script src="js/mist.js"></script>
   <script src="js/sprouts.js"></script>
+    <script>
+    (function () {
+      const style = document.createElement('style');
+      style.textContent = `
+        .hero-portrait-wrap { cursor: pointer; position: relative; }
+        .vic-tip-box {
+          margin-top: 16px;
+          padding: 12px 16px;
+          background: #FAF6EB;
+          border: 1.5px solid #C5A455;
+          border-radius: 6px;
+          font-size: 16.5px;
+          color: #103A24;
+          box-shadow: 0 4px 14px rgba(16, 58, 36, 0.14);
+          display: none;
+        }
+        @media (min-width: 901px) {
+          .steps-grid { position: relative; }
+          .steps-grid::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 8%;
+            right: 8%;
+            height: 2px;
+            border-top: 2px dashed #C5A455;
+            z-index: 0;
+          }
+          .step-card { position: relative; z-index: 1; }
+        }
+      `;
+      document.head.appendChild(style);
+
+      const tips = [
+        'Совет Vic Grin: поливайте рассаду только тёплой отстоянной водой комнатной температуры.',
+        'Совет Vic Grin: если ростки сильно вытянулись вверх — им не хватает яркого света, а не подкормки.',
+        'Совет Vic Grin: лёгкое утреннее потряхивание цветущих томатов черри помогает завязать больше плодов.',
+        'Совет Vic Grin: на дне любого горшка обязательно оставляйте слой дренажа, чтобы корни дышали.'
+      ];
+
+      const portrait = document.querySelector('.hero-portrait-wrap');
+      const content = document.querySelector('.hero-content');
+      if (portrait && content) {
+        portrait.title = 'Нажмите на волшебника, чтобы получить совет';
+        const tipBox = document.createElement('div');
+        tipBox.className = 'vic-tip-box';
+        content.appendChild(tipBox);
+
+        let idx = 0;
+        portrait.addEventListener('click', () => {
+          tipBox.textContent = tips[idx % tips.length];
+          tipBox.style.display = 'block';
+          idx++;
+        });
+      }
+    })();
+  </script>
+
 </body>
 
 </body>
